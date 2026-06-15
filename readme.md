@@ -99,8 +99,8 @@ tests/             # 29 testes — todos sem rede
 ## Como executar
 
 Requer **Python 3.10+** (usa o operador `|` em anotações de tipo). A pipeline em si
-roda só com a biblioteca padrão; `requirements.txt` (`pytest`) é necessário apenas
-para os testes.
+roda só com a biblioteca padrão; `requirements.txt` (`pytest`, `coverage`) é necessário
+apenas para os testes.
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -108,6 +108,18 @@ python3 main.py          # roda a pipeline (busca taxas se o cache estiver vazio
 python3 fetch_taxas.py   # atualiza as taxas manualmente (opcional)
 python3 -m pytest        # roda os testes
 ```
+
+### Cobertura de testes
+
+```bash
+python3 -m coverage run -m pytest   # executa a suíte coletando cobertura
+python3 -m coverage report -m       # relatório no terminal (com linhas faltantes)
+python3 -m coverage html            # relatório HTML em htmlcov/index.html (opcional)
+```
+
+A cobertura total fica em **~93%**: o núcleo puro (`transformacao.py`, `modelos.py`)
+está em 100%, e o que falta concentra-se nas bordas de I/O e na chamada de rede
+(`fetch_taxas.py`), não testadas de propósito.
 
 ## Dados de exemplo
 
